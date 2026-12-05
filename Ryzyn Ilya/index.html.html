@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You’re invited to Ryzyn Ilya’s Christening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#8ecae6; --pink:#ff9eb5; --sun:#ffd166; --mint:#95d5b2; --lav:#b8a1e3;
+  --ink:#22305a; --soft:#fff9f2; --white:#fff;
+  --serif:"Fraunces",Georgia,serif; --hand:"Gaegu","Comic Sans MS",cursive; --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--soft);line-height:1.6;font-size:1.0625rem;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 1.25rem 5rem;overflow:hidden;
+  background:radial-gradient(circle at 15% 10%,#d6efff 0,transparent 45%),
+             radial-gradient(circle at 90% 20%,#ffe3ea 0,transparent 45%),
+             radial-gradient(circle at 50% 100%,#fff0bd 0,transparent 50%),#f4fbff}
+.bubble{position:absolute;bottom:-90px;border-radius:50%;border:0;cursor:pointer;opacity:.75;
+  animation:float var(--t) linear infinite;animation-delay:var(--d)}
+.bubble:hover{opacity:1}
+@keyframes float{to{transform:translateY(-120vh) translateX(var(--x))}}
+.hero-inner{position:relative;z-index:1;max-width:36rem;pointer-events:none}
+.hero-inner>*{pointer-events:auto}
+.hero .small{font-size:1.05rem;margin-top:1.5rem}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(3.8rem,16vw,7rem);line-height:.95;margin:.8rem 0 .3rem;
+  background:linear-gradient(90deg,#3a8fd1,#e0559a,#f0a500,#3fae7a,#7e5bc4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{display:block;font-size:.36em;font-style:italic;font-weight:400;margin-top:.4rem;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.when{display:inline-block;margin-top:1.4rem;padding:.55rem 1.3rem;border-radius:999px;background:var(--sun);font-weight:700}
+.hint{margin-top:1.2rem;font-size:.9rem;opacity:.75}
+
+/* Photo frame */
+.frame{width:min(250px,64vw);aspect-ratio:4/5;margin:0 auto;padding:7px;border-radius:999px 999px 28px 28px;
+  background:conic-gradient(var(--sky),var(--pink),var(--sun),var(--mint),var(--lav),var(--sky));
+  transition:transform .4s cubic-bezier(.3,1.6,.5,1);position:relative}
+.frame:hover{transform:rotate(-2deg) scale(1.04)}
+.photo{position:relative;width:100%;height:100%;border-radius:999px 999px 22px 22px;overflow:hidden;background:#eaf6fb;
+  display:grid;place-items:center;cursor:pointer;border:0;padding:0;color:var(--ink);font:inherit}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo.has img{display:block}
+.photo.has .ph{display:none}
+.ph{padding:1rem;font-weight:600;font-size:.95rem}
+.ph svg{width:56px;height:56px;display:block;margin:0 auto .5rem}
+.ph small{display:block;font-weight:400;opacity:.7}
+
+/* Sections */
+section{padding:5rem 1.25rem}
+.wrap{max-width:42rem;margin:0 auto}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin-bottom:1rem}
+.center{text-align:center}
+.welcome{background:var(--pink);background:linear-gradient(135deg,#ffd0dc,#ffe9b8)}
+.welcome p.lead{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.7}
+.count{display:flex;justify-content:center;gap:.8rem;margin-top:2rem;flex-wrap:wrap}
+.count div{min-width:4.6rem;padding:.8rem .5rem;border-radius:18px;background:var(--white);box-shadow:0 6px 0 rgba(34,48,90,.15)}
+.count div:nth-child(1){background:var(--sky)}.count div:nth-child(2){background:var(--mint)}
+.count div:nth-child(3){background:var(--lav)}.count div:nth-child(4){background:var(--sun)}
+.count b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1}
+.count span{font-size:.85rem;font-weight:600}
+
+/* Buttons */
+.btn{display:inline-block;padding:.8rem 1.8rem;border-radius:999px;background:var(--ink);color:var(--white);
+  text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:scale(1.07) rotate(-1deg)}
+.btn.light{background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+
+/* RSVP */
+.rsvp{background:linear-gradient(135deg,#ffe9b8,#ffd3e0)}
+.field{margin-top:1.1rem}
+label,legend{display:block;font-weight:700;margin-bottom:.35rem}
+input[type=text],input[type=number],textarea{width:100%;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:14px;font:inherit;background:var(--white);color:var(--ink)}
+.choice{display:flex;gap:.7rem;flex-wrap:wrap}
+.choice input{position:absolute;opacity:0}
+.choice label{margin:0;padding:.6rem 1.3rem;border:2px solid var(--ink);border-radius:999px;background:var(--white);cursor:pointer;font-weight:700;transition:transform .15s}
+.choice label:hover{transform:translateY(-2px)}
+.choice input:checked+label{background:var(--pink)}
+.choice input:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+.thanks{display:none;margin-top:1.3rem;padding:1rem 1.2rem;background:var(--white);border-radius:14px;border:2px dashed var(--ink)}
+footer{text-align:center;padding:3rem 1.25rem;font-family:var(--serif);font-size:1.2rem;background:var(--ink);color:var(--white)}
+
+.confetti{position:fixed;width:9px;height:14px;pointer-events:none;z-index:50;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.bubble{animation:none;opacity:.5}.frame,.btn,.tab,.choice label{transition:none}.panel.pop{animation:none}}
+
+/* Gatefold cover */
+html.locked,html.locked body{overflow:hidden;height:100%}
+.cover{position:fixed;inset:0;z-index:100;display:flex;perspective:1800px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cover.gone{display:none}
+.door{position:relative;width:50%;height:100%;overflow:hidden;
+  background:linear-gradient(100deg,#fbf6ea,#f3ebd9 60%,#efe5d0);transition:transform 1.6s cubic-bezier(.65,0,.25,1);backface-visibility:hidden}
+.door.l{transform-origin:left center;box-shadow:inset -8px 0 14px -6px rgba(120,100,70,.28)}
+.door.r{transform-origin:right center;box-shadow:inset 8px 0 14px -6px rgba(120,100,70,.28);background:linear-gradient(260deg,#fbf6ea,#f3ebd9 60%,#efe5d0)}
+.cover.open .l{transform:rotateY(-112deg)}
+.cover.open .r{transform:rotateY(112deg)}
+.vine{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fffdf6;stroke-width:5;stroke-linecap:round;
+  filter:drop-shadow(2px 2px 1px rgba(150,120,80,.35)) drop-shadow(-1px -1px 0 rgba(255,255,255,.9))}
+.door.r .vine{transform:scaleX(-1)}
+.seal{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#7a6a4f;transition:opacity .6s ease .1s;padding:1rem}
+.seal .t{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,3.5vw,1.2rem);margin-bottom:.3rem}
+.seal .n{font-family:var(--serif);font-size:clamp(2.2rem,9vw,3.4rem);line-height:1;letter-spacing:.01em;color:#6b5a3d;margin-bottom:1.2rem}
+.bow{width:clamp(190px,58vw,270px);filter:drop-shadow(0 8px 8px rgba(110,85,50,.3));transition:transform .9s cubic-bezier(.5,-.4,.5,1),opacity .7s;
+  animation:sway 3.5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-2deg) scale(1.03)}}
+.seal .tap{position:absolute;bottom:9%;font-size:.8rem;letter-spacing:.22em;color:#8a7a5e;font-weight:600}
+.cover.open .bow{animation:none;transform:translateY(70px) scale(.2) rotate(8deg);opacity:0}
+.cover.open .seal{opacity:0}
+@media(prefers-reduced-motion:reduce){.bow{animation:none}.door{transition:opacity .5s}.cover.open .door{transform:none;opacity:0}}
+
+/* Flower garden theme */
+section{position:relative;overflow:hidden}
+.wrap{position:relative;z-index:1}
+.hero{background:linear-gradient(115deg,transparent 0 18%,rgba(255,255,255,.38) 18% 29%,transparent 29% 44%,rgba(255,255,255,.26) 44% 51%,transparent 51% 70%,rgba(255,255,255,.22) 70% 74%,transparent 74%),#fadce5}
+.hero h1{font-family:var(--hand);font-weight:700;font-size:clamp(4.4rem,19vw,8.4rem);line-height:.9;background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)}
+.hero .small{font-family:var(--hand);font-size:1.5rem;line-height:1.25}
+.when{font-family:var(--hand);font-size:1.5rem}
+.hint{font-family:var(--hand);font-size:1.2rem}
+h2,.panel h3{font-family:var(--hand);font-weight:700;font-size:clamp(2.4rem,7vw,3.3rem)}
+.panel h3{font-size:2rem}
+.seal .n{font-family:var(--hand);font-weight:700;font-size:clamp(3rem,13vw,4.6rem);color:#5e4f35}
+.seal .t{font-family:var(--hand);font-size:clamp(1.3rem,4.5vw,1.6rem);font-style:normal}
+footer{font-family:var(--hand);font-size:1.6rem}
+.bloom{position:absolute;z-index:0;cursor:pointer;pointer-events:auto;height:clamp(190px,40vh,400px);width:auto;
+  transform-origin:bottom left;animation:breeze 7s ease-in-out infinite}
+.bloom.a{left:-8px;bottom:-8px}
+.bloom.b{right:-8px;bottom:-8px;transform-origin:bottom right;animation-delay:-3s}
+.bloom.c{left:-8px;top:-8px;height:clamp(130px,26vh,260px);transform-origin:top left;animation-delay:-1.5s}
+.bloom.c.r{left:auto;right:-8px;transform:scaleX(-1);transform-origin:top center;animation-delay:-4.5s}
+.bloom.sm{height:clamp(110px,24vw,190px)}
+.bloom.sm.c{height:clamp(90px,18vw,150px)}
+.door .bloom{height:clamp(150px,34vh,340px)}
+.door .bloom.c{height:clamp(110px,22vh,220px)}
+@keyframes breeze{50%{rotate:2.2deg}}
+@keyframes wig{20%{rotate:-5deg}40%{rotate:4deg}60%{rotate:-3deg}80%{rotate:1.5deg}}
+.bloom.wig{animation:wig .9s ease}
+@media(prefers-reduced-motion:reduce){.bloom{animation:none!important}}
+
+/* Polaroid collage */
+.lets{font-family:var(--serif);font-style:italic;font-size:1.35rem;letter-spacing:.04em;margin-bottom:1rem}
+.polas{position:relative;width:min(340px,88vw);height:min(335px,86vw);margin:0 auto 1.2rem}
+.pola{position:absolute;width:58%;background:#fff;padding:8px 8px 30px;box-shadow:0 8px 18px rgba(80,50,60,.22);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pola.p1{left:0;top:0;transform:rotate(-5deg)}
+.pola.p2{right:0;bottom:0;transform:rotate(4deg)}
+.pola:hover{transform:rotate(0) scale(1.06);z-index:3}
+.pola::before{content:"";position:absolute;top:-10px;left:50%;width:72px;height:22px;margin-left:-36px;background:rgba(255,190,208,.85);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2;pointer-events:none}
+.pola .photo{border-radius:2px;width:100%;height:auto;aspect-ratio:1/1;background:#fdeff3}
+.pola .ph{font-size:.85rem;padding:.5rem}
+.pola .ph svg{width:38px;height:38px}
+.badge{position:absolute;right:0;top:4%;width:92px;height:92px;border-radius:50%;background:#f8c6d3;border:3px dashed #fff;box-shadow:0 0 0 3px #f8c6d3;
+  display:grid;place-content:center;text-align:center;font-family:var(--hand);font-weight:700;font-size:1.05rem;line-height:1.05;color:#b44a6a;rotate:8deg;z-index:4;animation:bob 4s ease-in-out infinite}
+.badge b{font-size:1.2rem}
+.sp{position:absolute;color:#e08aa6;font-size:1.1rem;z-index:4;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes bob{50%{translate:0 -6px}}
+@keyframes tw{50%{opacity:.25;scale:.7}}
+@media(prefers-reduced-motion:reduce){.badge,.sp,.pola{animation:none;transition:none}}
+
+/* Invitation map layout */
+.hero h1{white-space:nowrap;font-size:clamp(2.9rem,14vw,6.2rem)}
+.inv{font-family:var(--hand);font-size:1.3rem;line-height:1.25;margin-top:.2rem}
+.datebox{display:inline-flex;align-items:center;margin-top:1.2rem;border-block:1.5px solid #c98a9c}
+.datebox>*{padding:.3rem 1.1rem;font-family:var(--hand);font-weight:700;font-size:1.9rem;line-height:1.2}
+.datebox span{font-size:1.05rem;letter-spacing:.18em;border-inline:1.5px solid #c98a9c;font-weight:700}
+.dow{font-size:.8rem;letter-spacing:.3em;margin-top:.3rem}
+.chips{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.chip{padding:.5rem 1rem;border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;line-height:1.3;transition:transform .2s}
+.chip:hover{transform:translateY(-2px)}
+.blessing{background:linear-gradient(160deg,#ffe8ee,#fff3da)}
+.lead{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.7}
+.cdt{font-family:var(--hand);font-size:2rem;margin-top:2.2rem}
+.cd{display:inline-flex;align-items:center;gap:.5rem;margin-top:.7rem;padding:1rem 1.3rem;border-radius:22px;background:#f4b9c6;box-shadow:0 6px 0 rgba(180,74,106,.25)}
+.cd div{min-width:3.6rem}.cd i{font-style:normal;font-size:1.8rem;font-weight:700;margin-bottom:1rem}
+.cd b{display:block;font-family:var(--hand);font-size:2.6rem;line-height:1}
+.cd span{font-size:.7rem;letter-spacing:.15em;font-weight:700}
+.gallery{background:#fff7f1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.6rem}
+.tile{background:#fff;padding:7px 7px 24px;box-shadow:0 6px 14px rgba(80,50,60,.18);transform:rotate(-2deg);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tile:nth-child(even){transform:rotate(2deg)}
+.tile:hover{transform:rotate(0) scale(1.04)}
+.tile .photo{width:100%;height:auto;aspect-ratio:1/1;border-radius:2px;background:#fdeff3}
+.tile .ph{font-size:.85rem;padding:.4rem}.tile .ph svg{width:34px;height:34px}
+.tile.more{display:none}.tiles.open .tile.more{display:block}
+.btn.rose{background:#c9707f}
+.schedule{background:linear-gradient(180deg,#fde4ec,#efe6fb)}
+.tl{list-style:none;padding:0;margin-top:2rem;position:relative}
+.tl li{position:relative;display:flex;align-items:center;gap:1rem;margin-bottom:2rem;width:75%}
+.tl li.rt{flex-direction:row-reverse;text-align:right;margin-left:auto}
+.tl li:nth-child(odd){margin-right:auto}
+.node{flex:none;width:68px;height:68px;border-radius:50%;border:0;background:#f0a9b9;font-size:1.9rem;cursor:pointer;box-shadow:0 0 0 5px #fde4ec,0 0 0 7px #f0a9b9;z-index:1}
+.node.wig{animation:wig .8s ease}
+.tl b{font-size:.85rem;letter-spacing:.06em}.tl h3{font-family:var(--hand);font-size:1.7rem;line-height:1.1}.tl p{font-size:.9rem;line-height:1.4}
+.dress{background:linear-gradient(160deg,#fff0e0,#ffe3ea)}
+.sw{display:flex;gap:1rem;justify-content:center;margin-top:1.4rem}
+.sw button{width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:var(--c);cursor:pointer;box-shadow:0 3px 8px rgba(80,50,60,.2);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.sw button:hover,.sw button.on{transform:scale(1.18)}
+.sw button.on{outline:3px solid var(--ink);outline-offset:2px}
+.swn{margin-top:.8rem;font-family:var(--hand);font-size:1.3rem}
+.note{background:#fff7f1}
+@media(max-width:520px){.tl li{width:88%}.node{width:58px;height:58px;font-size:1.6rem}}
+
+/* Hero tweaks */
+.bubble{z-index:0}.hero-inner{z-index:2}
+.polas{width:min(330px,84vw);height:auto;margin:1.4rem auto 1.6rem}
+.polas .pola.p1{position:relative;left:auto;top:auto;width:100%;padding:10px 10px 44px;transform:rotate(-3deg)}
+.polas .pola.p1:hover{transform:rotate(0) scale(1.03)}
+.polas .badge{right:-12px;top:-16px;width:96px;height:96px}
+.polas .ph{font-size:1rem}.polas .ph svg{width:52px;height:52px}
+.chips{align-items:stretch}
+.chip{display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 3px 8px rgba(120,60,80,.15)}
+.hero .btn{background:#c9707f;box-shadow:0 5px 0 #a5566a;padding:.85rem 2.4rem;font-size:1.05rem}
+.hero .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a5566a}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Blessing story */
+.story{max-width:34rem;margin:0 auto}
+.story p{font-family:var(--serif);font-size:1.1rem;line-height:1.75;margin-bottom:1.1rem}
+.story strong{color:#b44a6a;font-weight:600}
+.story .sign{font-family:var(--hand);font-size:1.7rem;line-height:1.15;margin-top:1.6rem}
+
+/* Hero countdown */
+.cdl{font-family:var(--hand);font-size:1.3rem;margin-top:1.3rem}
+.hero .cd{margin-top:.4rem;padding:.7rem 1rem;gap:.35rem;border-radius:20px}
+.hero .cd div{min-width:3.2rem}.hero .cd b{font-size:2.2rem}.hero .cd i{font-size:1.5rem;margin-bottom:.9rem}
+/* Moving gallery */
+.galnote{font-family:var(--hand);font-size:1.25rem;margin-bottom:.4rem}
+.row{overflow:hidden;padding:1.3rem 0 .6rem}
+.track{display:flex;gap:1.1rem;width:max-content;padding:0 1.1rem;animation:slide 24s ease-in-out infinite alternate}
+.row.rev .track{animation-direction:alternate-reverse;animation-duration:28s}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(calc(var(--dist,0px) * -1))}}
+.row:hover .track,.row:focus-within .track,.row:active .track{animation-play-state:paused}
+.tile{flex:none;position:relative;width:clamp(150px,42vw,215px);animation:bobt 5s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.tile:nth-child(3n+1){transform:rotate(-3deg)}.tile:nth-child(3n+2){transform:rotate(2deg)}.tile:nth-child(3n){transform:rotate(-1deg)}
+.tile::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:17px;margin-left:-27px;background:rgba(255,190,208,.85);transform:rotate(-3deg);z-index:2;pointer-events:none}
+.tile:nth-child(n):hover{transform:rotate(0) scale(1.06);z-index:3}
+@keyframes bobt{50%{translate:0 -9px}}
+@media(prefers-reduced-motion:reduce){.track,.tile{animation:none}.row{overflow-x:auto}}
+
+/* FAQ */
+.faq{background:linear-gradient(135deg,#ffe9b8,#ffd3e0)}
+.faqsub{font-family:var(--hand);font-size:1.35rem}
+.qa{display:grid;gap:.9rem;margin-top:1.6rem}
+.qa details{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.qa details:nth-child(1) summary{background:#ffd6e0}.qa details:nth-child(2) summary{background:#d6ecfa}
+.qa details:nth-child(3) summary{background:#fff0b8}.qa details:nth-child(4) summary{background:#e1d8f5}
+.qa details:nth-child(5) summary{background:#d5f0e0}.qa details:nth-child(6) summary{background:#ffe0cc}
+.qa summary{list-style:none;cursor:pointer;padding:1rem 3.4rem 1rem 1.2rem;font-weight:700;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:1rem;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:#fff;
+  border:2px solid var(--ink);display:grid;place-items:center;font-size:1.3rem;line-height:1;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa details p{padding:.9rem 1.2rem 0}.qa details p:last-child{padding-bottom:1.1rem}
+.qa details[open] p{animation:fadein .4s ease}
+.qa .btn{padding:.5rem 1.3rem;font-size:.9rem}
+@keyframes fadein{from{opacity:0;translate:0 -6px}}
+
+/* Photos from links */
+.pimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fdeff3;cursor:pointer}
+.pola .pimg,.tile .pimg{border-radius:2px}
+
+/* Responsive polish */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0 auto}
+img,svg{max-width:100%}
+.hero{min-height:100vh;min-height:100svh}
+.hero-inner{width:100%;margin-inline:auto}
+.polas{width:min(20.6rem,84vw)}
+@media(min-width:1280px){html{font-size:18px}}
+@media(min-width:1700px){html{font-size:20px}}
+@media(min-width:2200px){html{font-size:24px}}
+@media(max-width:600px){
+  .hero{padding-bottom:8rem}
+  .hero .bloom.a,.hero .bloom.b{height:clamp(120px,22vh,190px)}
+  .hero .bloom.c{height:clamp(100px,17vh,150px)}
+  section{padding:4rem 1.1rem}
+}
+@media(max-width:360px){
+  .cd{padding:.7rem .7rem}.hero .cd div{min-width:2.7rem}.hero .cd b{font-size:1.9rem}
+  .datebox>*{padding:.3rem .7rem}
+}
+@media(max-height:500px) and (orientation:landscape){.hero{padding-top:2rem;padding-bottom:6rem}.cover .seal .n{font-size:2.4rem}.cover .bow{width:130px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="f5"><g fill="currentColor"><circle cy="-27" r="21"/><circle cy="-27" r="21" transform="rotate(72)"/><circle cy="-27" r="21" transform="rotate(144)"/><circle cy="-27" r="21" transform="rotate(216)"/><circle cy="-27" r="21" transform="rotate(288)"/></g><circle r="13" fill="#fff3b0"/><circle r="5" fill="#f2a33a"/></g>
+<g id="f6"><g fill="currentColor"><ellipse cy="-28" rx="17" ry="24"/><ellipse cy="-28" rx="17" ry="24" transform="rotate(60)"/><ellipse cy="-28" rx="17" ry="24" transform="rotate(120)"/><ellipse cy="-28" rx="17" ry="24" transform="rotate(180)"/><ellipse cy="-28" rx="17" ry="24" transform="rotate(240)"/><ellipse cy="-28" rx="17" ry="24" transform="rotate(300)"/></g><circle r="11" fill="#ffe27a"/><circle r="4" fill="#c4572e"/></g>
+<g id="bell"><path d="M-16 0C-18-14-10-26 0-26S18-14 16 0L22 14C8 20-8 20-22 14Z" fill="currentColor"/><path d="M0-26C-4-10-4 4-2 17" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none"/></g>
+<g id="crocus"><path d="M0-44C-26-34-28 4 0 14 28 4 26-34 0-44Z" fill="currentColor"/><path d="M-4 14C-34 6-40-26-22-36-24-12-14 4-4 14Z" fill="currentColor" opacity=".85"/><path d="M4 14C34 6 40-26 22-36 24-12 14 4 4 14Z" fill="currentColor" opacity=".85"/><path d="M0-40C-8-22-6-4 0 10" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none"/></g>
+<g id="leaf"><path d="M0 0C22-26 22-62 0-84-22-62-22-26 0 0Z" fill="currentColor"/><path d="M0-6V-70" stroke="#fff" stroke-opacity=".35" stroke-width="2"/></g>
+<g id="lady"><circle r="14" fill="#e3262e"/><path d="M0-14V14" stroke="#222" stroke-width="2"/><circle cy="-15" r="7" fill="#222"/><circle cx="-6" cy="-3" r="2.5" fill="#222"/><circle cx="6" cy="2" r="2.5" fill="#222"/><circle cx="-5" cy="8" r="2" fill="#222"/><circle cx="6" cy="-6" r="2" fill="#222"/></g>
+<g id="bfly"><g fill="#ff6fa5"><ellipse cx="-14" cy="-8" rx="14" ry="18" transform="rotate(-20 -14 -8)"/><ellipse cx="14" cy="-8" rx="14" ry="18" transform="rotate(20 14 -8)"/></g><g fill="#ffb3cf"><ellipse cx="-10" cy="12" rx="9" ry="12" transform="rotate(20 -10 12)"/><ellipse cx="10" cy="12" rx="9" ry="12" transform="rotate(-20 10 12)"/></g><rect x="-2" y="-14" width="4" height="34" rx="2" fill="#5b2a6e"/></g>
+</defs></svg>
+
+<div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the invitation">
+  <div class="door l"><svg class="vine" viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 390 C30 300 70 270 60 200 C52 140 100 110 90 40"/><path d="M60 200 C100 190 120 160 110 120 C100 150 80 160 60 170"/><path d="M45 280 C10 270 5 230 30 215 C30 240 45 255 45 280"/><path d="M52 330 C90 320 110 290 100 255 C92 285 70 300 52 310"/><path d="M92 60 C130 60 150 35 140 10 C132 35 112 45 92 45"/><path d="M80 140 C50 130 40 100 58 80 C60 105 72 120 80 140"/><circle cx="108" cy="118" r="4"/><circle cx="138" cy="12" r="3"/><circle cx="100" cy="254" r="4"/></svg><svg class="bloom a" data-b="A" viewBox="0 0 260 340" aria-hidden="true"></svg><svg class="bloom c" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg></div>
+  <div class="door r"><svg class="vine" viewBox="0 0 200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 390 C30 300 70 270 60 200 C52 140 100 110 90 40"/><path d="M60 200 C100 190 120 160 110 120 C100 150 80 160 60 170"/><path d="M45 280 C10 270 5 230 30 215 C30 240 45 255 45 280"/><path d="M52 330 C90 320 110 290 100 255 C92 285 70 300 52 310"/><path d="M92 60 C130 60 150 35 140 10 C132 35 112 45 92 45"/><path d="M80 140 C50 130 40 100 58 80 C60 105 72 120 80 140"/><circle cx="108" cy="118" r="4"/><circle cx="138" cy="12" r="3"/><circle cx="100" cy="254" r="4"/></svg><svg class="bloom b" data-b="B" viewBox="0 0 260 340" aria-hidden="true"></svg><svg class="bloom c r" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg></div>
+  <div class="seal">
+    <p class="t">The christening of</p>
+    <p class="n">Ryzyn Ilya</p>
+    <svg class="bow" viewBox="0 0 240 230" aria-hidden="true"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#eadfc6"/></linearGradient></defs>
+<g id="half" fill="url(#rb)" stroke="#d6c8a8" stroke-width="2" stroke-linejoin="round"><path d="M120 95 C70 15 8 38 20 98 C30 145 92 128 120 104 Z"/><path d="M112 108 C92 150 72 195 52 222 L92 206 L106 224 C114 178 124 140 126 110 Z"/><path d="M110 98 C80 70 50 62 34 80" fill="none"/></g>
+<use href="#half" transform="translate(240 0) scale(-1 1)"/>
+<rect x="102" y="84" width="36" height="32" rx="10" fill="url(#rb)" stroke="#d6c8a8" stroke-width="2"/></svg>
+    <p class="tap">TAP TO OPEN</p>
+  </div>
+</div>
+
+<header class="hero" id="hero">
+  <svg class="bloom a" data-b="A" viewBox="0 0 260 340" aria-hidden="true"></svg><svg class="bloom b" data-b="B" viewBox="0 0 260 340" aria-hidden="true"></svg><svg class="bloom c" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg><svg class="bloom c r" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg>
+  <div class="hero-inner">
+    <p class="lets">Let’s celebrate</p>
+    <p class="inv">Holy Baptism of</p>
+    <h1>Ryzyn Ilya</h1>
+    <div class="polas">
+      <div class="pola p1"><img class="pimg" alt="Photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+      <div class="badge" aria-hidden="true">Little<br><b>Blessing</b></div>
+      <span class="sp" style="left:-4%;top:2%">✦</span><span class="sp" style="left:2%;bottom:6%;animation-delay:-1s">♥</span><span class="sp" style="right:-3%;top:55%;animation-delay:-2s">✦</span>
+    </div>
+    <div class="datebox" role="img" aria-label="Saturday, 26 December 2026"><b>26</b><span>DECEMBER</span><b>2026</b></div>
+    <p class="dow">SATURDAY</p>
+    <p class="cdl">Counting down to the big day</p>
+    <div class="cd" role="timer" aria-label="Time until the christening">
+      <div><b id="d">0</b><span>DAYS</span></div><i>:</i><div><b id="h">0</b><span>HRS</span></div><i>:</i>
+      <div><b id="m">0</b><span>MIN</span></div><i>:</i><div><b id="s">0</b><span>SECS</span></div>
+    </div>
+    <div class="chips">
+      <a class="chip" href="#schedule">🕘 9:00 AM</a>
+      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Chaplaincy+Central+Lopez+Paraiso+Sagay+City" target="_blank" rel="noopener">📍 Holy Family Chaplaincy<br>Sagay City</a>
+    </div>
+    <a class="btn" href="#faq" style="margin-top:1.4rem">FAQ</a>
+    <p class="hint">Pop a bubble or tap the flowers</p>
+  </div>
+</header>
+
+<section class="blessing center">
+  <svg class="bloom a sm" data-b="A" viewBox="0 0 260 340" aria-hidden="true"></svg><svg class="bloom c r sm" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2>A BEAUTIFUL BLESSING</h2>
+    <div class="story">
+      <p>Our journey to welcoming another blessing into our family was filled with hope, patience and prayer as we encountered challenges with PCOS. However, we have always kept a strong faith and trusted in God’s timing.</p>
+      <p>God has answered our prayers and given us the greatest blessing, <strong>RYZYN ILYA</strong>!</p>
+      <p><strong>ILYA</strong> means ‘I Love You Always’ and is a beautiful reminder that she will be surrounded by unconditional love.</p>
+      <p>With hearts full of gratitude, we joyfully invite you to celebrate this beautiful milestone in <strong>RYZYN ILYA</strong>’s life. She will be receiving the sacrament of Holy Baptism and joining God’s wonderful family.</p>
+      <p>Your presence will make this beautiful blessing even more memorable!</p>
+      <p class="sign">Love,<br>Diolata Family</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery center">
+  <div class="wrap"><h2>Photo Gallery <span aria-hidden="true">📷</span></h2><p class="galnote">Tap a frame to add a photo. Hold one to pause it.</p></div>
+  <div class="row"><div class="track"><div class="tile" style="--dl:-0.7s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-1.4s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-2.1s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-2.8s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-3.5s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div></div>
+  <div class="row rev"><div class="track"><div class="tile" style="--dl:-4.2s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-4.9s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-5.6s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-6.3s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div><div class="tile" style="--dl:-7.0s"><img class="pimg" alt="Gallery photo of Ryzyn" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div></div></div>
+</section>
+
+<section class="schedule" id="schedule">
+  <svg class="bloom c sm" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg><svg class="bloom b sm" data-b="B" viewBox="0 0 260 340" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2 class="center">Event Schedule</h2>
+    <ol class="tl">
+      <li><button type="button" class="node" aria-label="Guests arrival">🌸</button><div><b>Before 9:00 AM</b><h3>Guests Arrival</h3><p>Please arrive a little early</p></div></li>
+      <li class="rt"><button type="button" class="node" aria-label="Holy ceremony">⛪</button><div><b>9:00 AM</b><h3>Holy Ceremony</h3><p>Holy Family Chaplaincy</p></div></li>
+      <li><button type="button" class="node" aria-label="Reception">🍽️</button><div><b>After the ceremony</b><h3>Reception</h3><p>Balay Kauswagan, Sagay City</p></div></li>
+    </ol>
+    <p class="center" style="margin-top:1.5rem"><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Balay+Kauswagan+Sagay+City" target="_blank" rel="noopener">Map to the reception</a></p>
+  </div>
+</section>
+
+<section class="dress center">
+  <svg class="bloom a sm" data-b="A" viewBox="0 0 260 340" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2>Dress Code</h2>
+    <p>Wear soft whites or pastel colors</p>
+    <div class="sw" id="sw">
+      <button type="button" style="--c:#f4c6d0" data-n="Rose pink" aria-label="Rose pink"></button>
+      <button type="button" style="--c:#cfe6f5" data-n="Sky blue" aria-label="Sky blue"></button>
+      <button type="button" style="--c:#fbe8a6" data-n="Butter yellow" aria-label="Butter yellow"></button>
+      <button type="button" style="--c:#d3c3ee" data-n="Lavender" aria-label="Lavender"></button>
+    </div>
+    <p class="swn" id="swn" aria-live="polite">Tap a color</p>
+  </div>
+</section>
+
+<section class="note center">
+  <svg class="bloom b sm" data-b="B" viewBox="0 0 260 340" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2>A Note</h2>
+    <p class="lead">Your presence will make this day even more special. We can’t wait to celebrate with you!</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <svg class="bloom a sm" data-b="A" viewBox="0 0 260 340" aria-hidden="true"></svg><svg class="bloom c r sm" data-b="C" viewBox="0 0 200 260" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2 class="center">FAQ</h2>
+    <p class="center faqsub">A few things we’d like you to know</p>
+    <div class="qa">
+      <details open><summary>Can I bring a plus one?</summary><p>We’re keeping this celebration intimate, so we’re unable to accommodate plus ones. Only the guests we personally invited can attend. Thank you for understanding!</p></details>
+      <details><summary>What time should I arrive?</summary><p>The ceremony begins at 9:00 AM. Please arrive a little early so we can start on time.</p></details>
+      <details><summary>Where is the ceremony?</summary><p>At Holy Family Chaplaincy in Sagay City.</p><p><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Chaplaincy+Central+Lopez+Paraiso+Sagay+City" target="_blank" rel="noopener">Open in Maps</a></p></details>
+      <details><summary>Where is the reception?</summary><p>Right after the ceremony at Balay Kauswagan, Sagay City.</p><p><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Balay+Kauswagan+Sagay+City" target="_blank" rel="noopener">Open in Maps</a></p></details>
+      <details><summary>What should I wear?</summary><p>Soft whites or pastel colors.</p></details>
+      <details><summary>Who can I ask if I have questions?</summary><p>Please reach out to Lorreine or Zarlou directly.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>With love and thanks, Lorreine, Zarlou and Yzy</footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+var EVENT = new Date("2026-12-26T09:00:00+08:00");
+/* PASTE YOUR IMAGE LINKS HERE. Replace each link between the quotes, keep the commas. */
+var PHOTOS = [
+  "https://placehold.co/800x800/ffd6e0/22305a?text=Main+Photo",   // 1. big photo at the top
+  "https://placehold.co/600x600/ffd6e0/22305a?text=Photo+1",   // gallery 1 (top row)
+  "https://placehold.co/600x600/d6ecfa/22305a?text=Photo+2",   // gallery 2 (top row)
+  "https://placehold.co/600x600/fff0b8/22305a?text=Photo+3",   // gallery 3 (top row)
+  "https://placehold.co/600x600/e1d8f5/22305a?text=Photo+4",   // gallery 4 (top row)
+  "https://placehold.co/600x600/d5f0e0/22305a?text=Photo+5",   // gallery 5 (top row)
+  "https://placehold.co/600x600/ffd6e0/22305a?text=Photo+6",   // gallery 6 (bottom row)
+  "https://placehold.co/600x600/d6ecfa/22305a?text=Photo+7",   // gallery 7 (bottom row)
+  "https://placehold.co/600x600/fff0b8/22305a?text=Photo+8",   // gallery 8 (bottom row)
+  "https://placehold.co/600x600/e1d8f5/22305a?text=Photo+9",   // gallery 9 (bottom row)
+  "https://placehold.co/600x600/d5f0e0/22305a?text=Photo+10",   // gallery 10 (bottom row)
+];
+/* ====================== */
+var COLORS = ["#8ecae6","#ff9eb5","#ffd166","#95d5b2","#b8a1e3"];
+var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Gatefold cover */
+var cover = document.getElementById("cover");
+function openCover(){
+  if (cover.classList.contains("open")) return;
+  cover.classList.add("open");
+  setTimeout(function(){
+    cover.classList.add("gone"); document.documentElement.classList.remove("locked"); scrollTo(0,0);
+    burst(innerWidth/2, innerHeight/2, 70);
+  }, calm ? 600 : 2000);
+}
+cover.addEventListener("click", openCover);
+cover.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openCover(); } });
+cover.focus();
+
+/* Photos from links */
+var FALLBACK = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#fdeff3"/><text x="200" y="215" font-size="90" text-anchor="middle" fill="#f0a9b9">♥</text></svg>');
+document.querySelectorAll(".pimg").forEach(function(img, i){
+  img.onerror = function(){ img.onerror = null; img.src = FALLBACK; };
+  img.src = PHOTOS[i] || FALLBACK;
+  img.addEventListener("click", function(){
+    var q = img.getBoundingClientRect(); burst(q.left+q.width/2, q.top+q.height/2, 26);
+  });
+});
+
+/* Confetti */
+function burst(x, y, n){
+  if (calm) return;
+  for (var i = 0; i < n; i++){
+    var c = document.createElement("div"); c.className = "confetti";
+    c.style.left = x+"px"; c.style.top = y+"px"; c.style.background = COLORS[i % 5];
+    document.body.appendChild(c);
+    var a = Math.random()*Math.PI*2, v = 80 + Math.random()*180;
+    c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},
+      {transform:"translate("+Math.cos(a)*v+"px,"+(Math.sin(a)*v+160)+"px) rotate("+Math.random()*720+"deg)",opacity:0}],
+      {duration:900+Math.random()*700,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish = c.remove.bind(c);
+  }
+}
+
+/* Bubbles */
+var hero = document.getElementById("hero");
+for (var i = 0; i < 16; i++){
+  var b = document.createElement("button"); b.className = "bubble"; b.setAttribute("aria-label","Pop bubble");
+  var s = 28 + Math.random()*60;
+  b.style.cssText = "width:"+s+"px;height:"+s+"px;left:"+Math.random()*96+"%;background:"+COLORS[i%5]+
+    ";--t:"+(12+Math.random()*12)+"s;--d:-"+Math.random()*20+"s;--x:"+(Math.random()*80-40)+"px";
+  b.addEventListener("click", function(e){
+    var r = this.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, 26); this.style.visibility = "hidden";
+    var el = this; setTimeout(function(){ el.style.visibility = "visible"; }, 6000);
+  });
+  hero.appendChild(b);
+}
+
+/* Countdown */
+function tick(){
+  var t = Math.max(0, EVENT - new Date());
+  d.textContent = Math.floor(t/864e5); h.textContent = Math.floor(t/36e5)%24;
+  m.textContent = Math.floor(t/6e4)%60; s.textContent = Math.floor(t/1e3)%60;
+}
+tick(); setInterval(tick, 1000);
+
+/* Gallery, schedule, dress code */
+function setDist(){
+  document.querySelectorAll(".row").forEach(function(r){
+    r.style.setProperty("--dist", Math.max(0, r.firstElementChild.scrollWidth - r.clientWidth) + "px");
+  });
+}
+setDist(); addEventListener("resize", setDist); addEventListener("load", setDist);
+document.querySelectorAll(".node").forEach(function(n){
+  n.addEventListener("click", function(){
+    var r = n.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, 24);
+    n.classList.remove("wig"); void n.offsetWidth; n.classList.add("wig");
+  });
+});
+document.querySelectorAll("#sw button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.getElementById("swn").textContent = b.dataset.n;
+    document.querySelectorAll("#sw button").forEach(function(o){ o.classList.remove("on"); }); b.classList.add("on");
+  });
+});
+
+/* Flowers */
+var BL = {
+A:`<g fill="none" stroke="#4f9d5d" stroke-width="4" stroke-linecap="round"><path d="M28 345C38 270 18 210 48 130"/><path d="M62 345C78 280 118 240 130 178"/><path d="M8 310C50 292 92 280 108 246"/><path d="M90 345C100 300 80 280 84 250"/></g>
+<use href="#leaf" transform="translate(36 250) rotate(-40) scale(.55)" style="color:#6bbf6a"/><use href="#leaf" transform="translate(66 310) rotate(35) scale(.6)" style="color:#3f9a58"/><use href="#leaf" transform="translate(100 270) rotate(60) scale(.5)" style="color:#7ccf7a"/><use href="#leaf" transform="translate(20 340) rotate(-10) scale(.7)" style="color:#5aae62"/>
+<use href="#f5" transform="translate(48 124) scale(.62)" style="color:#ff9a3d"/><use href="#f6" transform="translate(130 170) scale(.6)" style="color:#ff6f7d"/><use href="#f5" transform="translate(108 240) scale(.42)" style="color:#ffd23f"/><use href="#f5" transform="translate(84 246) scale(.34)" style="color:#c98ad8"/><use href="#crocus" transform="translate(16 205) scale(.6)" style="color:#8b5fc7"/><use href="#f5" transform="translate(28 290) scale(.32)" style="color:#ffd23f"/><use href="#bfly" transform="translate(172 108) rotate(15) scale(.7)"/>`,
+B:`<g fill="none" stroke="#4f9d5d" stroke-width="4" stroke-linecap="round"><path d="M232 345C222 270 242 210 212 130"/><path d="M198 345C182 280 142 240 130 178"/><path d="M252 310C210 292 168 280 152 246"/><path d="M214 345C210 300 196 270 196 244"/></g>
+<use href="#leaf" transform="translate(224 250) rotate(40) scale(.55)" style="color:#6bbf6a"/><use href="#leaf" transform="translate(194 310) rotate(-35) scale(.6)" style="color:#3f9a58"/><use href="#leaf" transform="translate(160 270) rotate(-60) scale(.5)" style="color:#7ccf7a"/><use href="#leaf" transform="translate(240 340) rotate(10) scale(.7)" style="color:#5aae62"/>
+<use href="#bell" transform="translate(212 156) scale(.9)" style="color:#7ba7e8"/><use href="#bell" transform="translate(130 204) scale(.8)" style="color:#9bb8ee"/><use href="#f5" transform="translate(152 240) scale(.45)" style="color:#6fa8f2"/><use href="#f6" transform="translate(196 236) scale(.55)" style="color:#ff8f2e"/><use href="#crocus" transform="translate(246 205) scale(.6)" style="color:#8b5fc7"/><use href="#f5" transform="translate(236 285) scale(.34)" style="color:#ffd23f"/><use href="#f5" transform="translate(170 300) scale(.34)" style="color:#5b8def"/><use href="#lady" transform="translate(180 205) scale(.8)"/>`,
+C:`<g fill="none" stroke="#4f9d5d" stroke-width="4" stroke-linecap="round"><path d="M14 -2C26 60 70 84 76 150"/><path d="M44 -2C52 40 100 60 120 100"/><path d="M-2 40C20 70 30 100 30 140"/></g>
+<use href="#leaf" transform="translate(30 36) rotate(150) scale(.5)" style="color:#6bbf6a"/><use href="#leaf" transform="translate(66 66) rotate(120) scale(.45)" style="color:#3f9a58"/>
+<use href="#bell" transform="translate(76 176) scale(.9)" style="color:#8aa9ec"/><use href="#bell" transform="translate(120 126) scale(.8)" style="color:#a5b9f3"/><use href="#crocus" transform="translate(30 128) rotate(180) scale(.55)" style="color:#7c4fc4"/><use href="#f5" transform="translate(56 90) scale(.4)" style="color:#ff9a3d"/><use href="#f5" transform="translate(20 70) scale(.3)" style="color:#ffd23f"/>`
+};
+document.querySelectorAll(".bloom").forEach(function(el){
+  el.innerHTML = BL[el.dataset.b];
+  el.addEventListener("click", function(e){
+    if (el.closest(".cover")) return;
+    burst(e.clientX, e.clientY, 22);
+    el.classList.remove("wig"); void el.getBoundingClientRect(); el.classList.add("wig");
+  });
+  el.addEventListener("animationend", function(){ el.classList.remove("wig"); });
+});
+</script>
+</body>
+</html>
