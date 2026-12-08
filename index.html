@@ -508,7 +508,6 @@ document.querySelectorAll(".node").forEach(function(n){
 });
 document.querySelectorAll("#sw button").forEach(function(b){
   b.addEventListener("click", function(){
-    document.getElementById("swn").textContent = b.dataset.n;
     document.querySelectorAll("#sw button").forEach(function(o){ o.classList.remove("on"); }); b.classList.add("on");
   });
 });
