@@ -345,7 +345,7 @@ img,svg{max-width:100%}
       <p>God has answered our prayers and given us the greatest blessing, <strong>RYZYN ILYA</strong>!</p>
       <p><strong>ILYA</strong> means ‘I Love You Always’ and is a beautiful reminder that she will be surrounded by unconditional love.</p>
       <p>With hearts full of gratitude, we joyfully invite you to celebrate this beautiful milestone in <strong>RYZYN ILYA</strong>’s life. She will be receiving the sacrament of Holy Baptism and joining God’s wonderful family.</p>
-      <p>Your presence will make this beautiful blessing even more memorable!</p>
+
       
     </div>
   </div>
@@ -399,15 +399,15 @@ img,svg{max-width:100%}
     <div class="qa">
       <details open><summary>Can I bring a plus one?</summary><p>We’re keeping this celebration intimate, so we’re unable to accommodate plus ones. Only the guests we personally invited can attend. Thank you for understanding!</p></details>
       <details><summary>What time should I arrive?</summary><p>The ceremony begins at 9:00 AM. Please arrive a little early so we can start on time.</p></details>
-      <details><summary>Where is the ceremony?</summary><p>At Holy Family Chaplaincy in Sagay City.</p><p><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Chaplaincy+Central+Lopez+Paraiso+Sagay+City" target="_blank" rel="noopener">Open in Maps</a></p></details>
-      <details><summary>Where is the reception?</summary><p>Right after the ceremony at Balay Kauswagan, Sagay City.</p><p><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Balay+Kauswagan+Sagay+City" target="_blank" rel="noopener">Open in Maps</a></p></details>
+      <details><summary>Where is the ceremony?</summary><p>Holy Family Chaplaincy, Central Lopez, Brgy. Paraiso</p><p><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Chaplaincy+Central+Lopez+Paraiso+Sagay+City" target="_blank" rel="noopener">Open in Maps</a></p></details>
+      <details><summary>Where is the reception?</summary><p>Balay Kauswagan, Sagay City.</p><p><a class="btn light" href="https://www.google.com/maps/search/?api=1&query=Balay+Kauswagan+Sagay+City" target="_blank" rel="noopener">Open in Maps</a></p></details>
       <details><summary>What should I wear?</summary><p>Soft whites or pastel colors.</p></details>
       <details><summary>Who can I ask if I have questions?</summary><p>Please reach out to Lorreine or Zarlou directly.</p></details>
     </div>
   </div>
 </section>
 
-<footer>With love and thanks, Diolata Family</footer>
+<footer>With love and thanks, <br> Diolata Family</footer>
 
 <script>
 /* ===== EDIT THESE ===== */
@@ -483,12 +483,15 @@ for (var i = 0; i < 16; i++){
 }
 
 /* Countdown */
-function tick(){
-  var t = Math.max(0, EVENT - new Date());
-  d.textContent = Math.floor(t/864e5); h.textContent = Math.floor(t/36e5)%24;
-  m.textContent = Math.floor(t/6e4)%60; s.textContent = Math.floor(t/1e3)%60;
-}
-tick(); setInterval(tick, 1000);
+(function(){
+  var els = ["d","h","m","s"].map(function(id){ return document.getElementById(id); });
+  function tick(){
+    var t = Math.max(0, EVENT - new Date());
+    var v = [Math.floor(t/864e5), Math.floor(t/36e5)%24, Math.floor(t/6e4)%60, Math.floor(t/1e3)%60];
+    for (var k = 0; k < 4; k++) els[k].textContent = k === 0 ? v[k] : String(v[k]).padStart(2, "0");
+  }
+  tick(); setInterval(tick, 1000);
+})();
 
 /* Gallery, schedule, dress code */
 function setDist(){
